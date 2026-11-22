@@ -128,8 +128,8 @@ export default function ProductDetails() {
 
 	const [customLengthSelected, setCustomLengthSelected] = useState(false);
 
-	// Both accordions start closed so the Add to cart button stays above the
-	// fold on a laptop screen regardless of how long the product copy is.
+	
+	
 	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
 	const [isCareOpen, setIsCareOpen] = useState(false);
@@ -199,8 +199,8 @@ export default function ProductDetails() {
 		return splitParagraphs(product.description);
 	}, [product]);
 
-	// The opening paragraph is the selling copy and stays visible; everything
-	// after it (size and fit, composition, production time) goes behind the
+	
+	
 	// Details toggle.
 	const descriptionLead = descriptionParagraphs[0] ?? null;
 

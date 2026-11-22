@@ -912,3 +912,31 @@
 		font-size: 11px;
 	}
 }
+
+.header .user-menu__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.header .user-menu__avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  flex: none;
+  font-family: var(--font-luxury);
+  font-size: 18px;
+}
+.header .user-menu__identity { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.header .user-menu__signed-in { font-size: 9px; letter-spacing: .13em; opacity: .78; }
+.header .user-menu__name { font-size: 13px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .header .user-menu__signed-in { display: none; } .header .user-menu__name { max-width: 76px; } }

@@ -228,7 +228,7 @@ export default function FAQ() {
 			</header>
 
 			<section className="faq__layout">
-				{/* Categories as tabs (a11y-friendly, still same UI) */}
+				
 				<aside className="faq__sidebar" aria-label={tabListLabel}>
 					<div
 						className="faq__categories"

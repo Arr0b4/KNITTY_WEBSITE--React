@@ -1,7 +1,7 @@
 export interface CartProductMini {
 	id: number;
 	name: string;
-	price: string; // backend gives string, we parse safely in UI
+	price: string; 
 	main_image_url: string | null;
 }
 
@@ -14,7 +14,7 @@ export interface CartProductSize {
 	id: number;
 	product: CartProductMini;
 	size: CartSizeRef;
-	quantity: number; // stock available for this size
+	quantity: number; 
 }
 
 export interface CartItemDto {
@@ -37,13 +37,13 @@ export interface CartDto {
 	items: CartItemDto[];
 }
 
-/**
- * Guest cart item shape stored in localStorage.
- * IMPORTANT: keep it compatible with what cartSlice actually stores.
- * We support both { image_url } and legacy { image } for safety.
- */
+
+
+
+
+
 export type GuestCartItem = {
-	lineId: string; // stable per-line id, distinct from id + product_size_id
+	lineId: string; 
 	id: number; // product id
 	product_size_id: number; // selected size variant id
 	quantity: number;

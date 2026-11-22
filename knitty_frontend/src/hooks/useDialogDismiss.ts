@@ -9,33 +9,33 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 	);
 }
 
-/**
- * Wires up the standard keyboard/focus behavior for a modal dialog:
- *  - moves focus into the dialog when it opens, and restores it to
- *    whatever was focused beforehand once it closes;
- *  - closes on Escape;
- *  - closes when a click starts on the overlay itself (attached
- *    imperatively via addEventListener, so the overlay stays a plain,
- *    non-interactive backdrop for assistive tech rather than an element
- *    with a JSX onClick/role combo);
- *  - traps Tab/Shift+Tab so focus cycles among the dialog's own
- *    focusable descendants instead of escaping to the page underneath:
- *    Tab on the last descendant wraps to the first, Shift+Tab on the
- *    first wraps to the last, and either from the dialog container
- *    itself (its initial focus target) moves to the first (Tab) or last
- *    (Shift+Tab) descendant. With no focusable descendants, focus stays
- *    on the container.
- *
- * `onClose` is read through a ref that's updated every render, so callers
- * can pass a fresh inline callback each render (as is typical) without the
- * effect re-running — which would otherwise steal focus back to the dialog
- * on every keystroke of an unrelated, lifted-to-parent input.
- *
- * `active` defaults to `true` for dialogs that are only ever mounted while
- * open (mount = open, unmount = closed). Pass `active={open}` explicitly
- * for a dialog component that stays mounted and toggles an `open`/`product`
- * prop instead.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export function useDialogDismiss(
 	overlayRef: RefObject<HTMLElement | null>,
 	contentRef: RefObject<HTMLElement | null>,
@@ -48,9 +48,9 @@ export function useDialogDismiss(
 		onCloseRef.current = onClose;
 	});
 
-	// overlayRef/contentRef are stable RefObjects from the caller's useRef(),
-	// and onClose is intentionally tracked via onCloseRef instead — this
-	// effect should only re-run when `active` toggles.
+	
+	
+	
 	// biome-ignore lint/correctness/useExhaustiveDependencies: see comment above
 	useEffect(() => {
 		if (!active) return;
@@ -111,8 +111,8 @@ export function useDialogDismiss(
 			overlayRef.current?.removeEventListener("mousedown", onOverlayMouseDown);
 			previouslyFocused?.focus();
 		};
-		// onClose is deliberately excluded: it's tracked via onCloseRef above
-		// so this doesn't re-run just because the caller passed a new
-		// function identity (refs are exempt from the dependency check).
+		
+		
+		
 	}, [active]);
 }

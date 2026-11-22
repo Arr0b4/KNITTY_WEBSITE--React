@@ -25,7 +25,7 @@ export default function Footer() {
 		[status, msg],
 	);
 
-	// Stable ids for accessibility (avoid "aria-describedby points to nothing")
+	
 	const hintId = "footer-newsletter-hint";
 	const msgId = "footer-newsletter-msg";
 
@@ -311,7 +311,7 @@ export default function Footer() {
          ------------------------------------------------------------------ */}
 			<div className="footer__bottom">
 				<div className="footer__copy">
-					© {new Date().getFullYear()} — TRESSE
+					© {new Date().getFullYear()} — KNITTY
 				</div>
 
 				<nav className="footer__social" aria-label="Social links">

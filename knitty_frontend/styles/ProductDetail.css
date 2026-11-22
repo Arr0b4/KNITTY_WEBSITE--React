@@ -36,19 +36,19 @@
 	max-width: 100%;
 }
 
-/*
- * All product photography is 9:16. The box below is sized to that exact
- * ratio, so `object-fit` never has to letterbox/pillarbox — the image
- * always fills its box completely.
- *
- * Width is the SMALLER of:
- *   1) --media-width for the current breakpoint (100% of .product-detail__gallery)
- *   2) the width that keeps the box within the vertical budget
- * This keeps the ratio intact at every viewport instead of letting
- * max-height clip the box and break the aspect-ratio. Thumbnail sizing
- * (--thumb-width) is intentionally independent of this — the thumbnail
- * row doesn't need to span the same width as the hero image.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 .product-detail__main-image {
 	position: relative;
 	--v-budget: calc(100svh - var(--header-offset) - var(--thumb-height) - 130px);
@@ -220,14 +220,14 @@
 	margin-bottom: 0;
 }
 
-/* =========================
-   ACCORDIONS  (Details / Care)
-   =========================
-   Both start closed, which keeps the Add to cart button above the fold on a
-   laptop screen no matter how long the product copy is. The panels use the
-   `hidden` attribute rather than conditional rendering, so the button's
-   aria-controls always points at an element that exists.
-   ========================= */
+
+
+
+
+
+
+
+
 
 .product-detail__accordions {
 	max-width: 420px;

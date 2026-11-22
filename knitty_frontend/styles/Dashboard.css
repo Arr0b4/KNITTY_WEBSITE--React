@@ -161,7 +161,7 @@
 	color: var(--c-white);
 }
 
-/* Datos de cuenta KNITTY: mismas variables, tipografía y botones del dashboard. */
+
 .knitty-cuenta__layout { max-width: 1440px; margin: 0 auto; padding: clamp(30px, 5vw, 80px) var(--container-pad); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); gap: clamp(36px, 5vw, 90px); }
 .knitty-cuenta__contenido { min-width: 0; }
 .knitty-cuenta__imagen img { width: 100%; height: auto; object-fit: contain; }
@@ -385,3 +385,4 @@
 		margin-top: 36px;
 	}
 }
+.knitty-cuenta__sesion { font-size: 13px; letter-spacing: .035em; color: #5a6848; }

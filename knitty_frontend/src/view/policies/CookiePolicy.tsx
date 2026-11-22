@@ -17,7 +17,7 @@ export default function CookiePolicy() {
 					</h2>
 
 					<p className="policy__text">
-						This Cookie Policy explains how TRESSE may use cookies, local
+						This Cookie Policy explains how KNITTY may use cookies, local
 						storage, session storage, and similar technologies to operate the
 						Site, protect customer information, remember preferences, and
 						support the shopping experience.

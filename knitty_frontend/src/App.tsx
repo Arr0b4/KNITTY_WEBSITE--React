@@ -1,7 +1,6 @@
 import { Elements } from "@stripe/react-stripe-js";
 import type { Stripe } from "@stripe/stripe-js";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { useDispatch } from "react-redux";
 import {
 	Link,
 	Route,
@@ -9,7 +8,6 @@ import {
 	Routes,
 	useLocation,
 } from "react-router-dom";
-import { setOnUnauthorized } from "./api/axiosInstance";
 import AccountRestore from "./components/AccountRestore";
 import CatalogoPatrones from "./components/CatalogoPatrones";
 import AccesoKnitty from "./components/AccesoKnitty";
@@ -19,12 +17,6 @@ import PasswordChange from "./components/PasswordChange";
 import PasswordResetConfirm from "./components/PasswordResetConfirm";
 import ZonaKnitty from "./components/ZonaKnitty";
 import ThemeToggle from "./components/ThemeToggle";
-import useAuthStorageSync from "./hooks/useAuthStorageSync";
-import type { AppDispatch } from "./store";
-import { fetchCart } from "./store/serverCartSlice";
-import { fetchWishlistCount } from "./store/wishListSlice";
-import type { User } from "./types/user";
-import { logout, setCredentials } from "./utils/authSlice";
 import PrivateRoute from "./utils/PrivateRoute";
 import { initMarketingPixels } from "./utils/pixelLoader";
 import About from "./view/About";
@@ -55,37 +47,8 @@ import "../styles/CookieConsent.css";
 import "./App.css";
 import "../styles/Policy.css";
 
-function isRecord(v: unknown): v is Record<string, unknown> {
-	return typeof v === "object" && v !== null;
-}
-
-function toUserOrNull(v: unknown): User | null {
-	if (!isRecord(v)) return null;
-
-	const id = v.id;
-	const email = v.email;
-
-	if (typeof id !== "number" || !Number.isFinite(id) || id <= 0) return null;
-	if (typeof email !== "string" || !email.includes("@")) return null;
-
-	const first_name = typeof v.first_name === "string" ? v.first_name : "";
-	const last_name = typeof v.last_name === "string" ? v.last_name : "";
-
-	return {
-		id,
-		email: email.trim().toLowerCase(),
-		first_name,
-		last_name,
-	};
-}
-
-function isSafeNextPath(p: string): boolean {
-	return p.startsWith("/") && !p.startsWith("//");
-}
-
 function ScrollToTop() {
 	const { pathname, search, hash } = useLocation();
-	const key = `${pathname}${search}`;
 
 	useLayoutEffect(() => {
 		if (hash) {
@@ -94,9 +57,8 @@ function ScrollToTop() {
 			return;
 		}
 
-		void key;
 		window.scrollTo(0, 0);
-	}, [key, hash]);
+	}, [pathname, search, hash]);
 
 	return null;
 }
@@ -133,55 +95,6 @@ function OrderRouteWithStripe() {
 }
 
 export default function App() {
-	const dispatch = useDispatch<AppDispatch>();
-
-	useAuthStorageSync();
-
-	useEffect(() => {
-		const token = localStorage.getItem("access");
-		const userRaw = localStorage.getItem("user");
-
-		if (token && userRaw) {
-			try {
-				const parsed: unknown = JSON.parse(userRaw);
-				const user = toUserOrNull(parsed);
-
-				if (user) {
-					dispatch(setCredentials({ token, user }));
-					dispatch(fetchCart());
-					dispatch(fetchWishlistCount());
-				} else {
-					dispatch(logout());
-				}
-			} catch {
-				dispatch(logout());
-			}
-		}
-
-		setOnUnauthorized(() => {
-			dispatch(logout());
-
-			const next = window.location.pathname + window.location.search;
-			const safeNext = isSafeNextPath(next) ? next : "/";
-
-			const path = window.location.pathname;
-			const onAuthPage =
-				path.startsWith("/authorization") ||
-				path.startsWith("/register") ||
-				path.startsWith("/login-choice") ||
-				path.startsWith("/reset-password") ||
-				path.startsWith("/login") ||
-				path.startsWith("/account/restore");
-
-			if (!onAuthPage) {
-				window.location.assign(
-					`/login-choice?next=${encodeURIComponent(safeNext)}`,
-				);
-			}
-		});
-
-		return () => setOnUnauthorized(null);
-	}, [dispatch]);
 
 	useEffect(() => {
 		initMarketingPixels();
@@ -192,9 +105,10 @@ export default function App() {
 			<ScrollToTop />
 
 			<div className="layout">
+				<a className="skip-to-content" href="#main-content">Skip to main content</a>
 				<Header />
 
-				<main className="layout-main">
+				<main className="layout-main" id="main-content" tabIndex={-1}>
 					<Routes>
 						<Route path="/" element={<Home />} />
 						<Route path="/help" element={<Help />} />

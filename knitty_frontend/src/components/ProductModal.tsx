@@ -30,11 +30,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 	const overlayRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
 
-	// Using token presence as a quick auth hint (keeps existing behavior unchanged).
+	
 	const isAuthed = !!getAccessToken();
 
 	const availableSizes = useMemo<ProductSizeInline[]>(() => {
-		// Product sizes are already typed via Product.sizes.
+		
 		return (product?.sizes ?? [])
 			.filter((s) => (s?.quantity ?? 0) > 0)
 			.slice()
@@ -52,7 +52,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 	useEffect(() => {
 		if (!product) return;
 
-		// Lock body scroll while modal is open.
+		
 		const prev = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 
@@ -64,7 +64,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 	useEffect(() => {
 		if (!product) return;
 
-		// Reset local state when product changes.
+		
 		setSelectedSizeId(null);
 		setNotifyDone(false);
 		setNotifyError(false);
@@ -75,7 +75,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 	if (!product) return null;
 
 	const handleAdd = async () => {
-		// Strict null check (prevents false negatives if id could ever be 0).
+		
 		if (selectedSizeId == null) return;
 		if (addBusy) return;
 
@@ -100,7 +100,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 
 			onClose();
 		} catch (e) {
-			// Keeping alert to avoid changing UX flow; swap to toast later if needed.
+			
 			console.error("Add to cart (modal) error:", e);
 			alert("Could not add to cart.");
 		} finally {

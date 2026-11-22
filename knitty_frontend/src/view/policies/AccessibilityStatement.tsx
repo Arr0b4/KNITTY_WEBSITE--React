@@ -74,7 +74,7 @@ export default function AccessibilityStatement() {
 					<p className="policy__text">
 						Accessibility is an ongoing process. Some content, third-party
 						services, or integrations may not always provide the same level of
-						accessibility as features directly controlled by TRESSE.
+						accessibility as features directly controlled by KNITTY.
 					</p>
 
 					<p className="policy__text">

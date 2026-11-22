@@ -1,23 +1,23 @@
-/**
- * We centralize ALL token + auth-storage operations here (single source of truth).
- * This prevents state desync between Redux authSlice and axios interceptors.
- */
+
+
+
+
 
 const ACCESS_KEY = "access";
 const REFRESH_KEY = "refresh";
 const USER_KEY = "user";
 
-/**
- * Safe guards for environments where window/localStorage may be unavailable
- * (tests, SSR, prerender, etc.). Prevents runtime crashes.
- */
+
+
+
+
 const isBrowser =
 	typeof window !== "undefined" && typeof localStorage !== "undefined";
 
-/**
- * We dispatch an event whenever auth storage changes, so UI can react if needed
- * (optional listener use-case). This does not affect backend behavior.
- */
+
+
+
+
 const AUTH_EVENT = "tresse:authChanged";
 
 function notifyAuthChanged(): void {
@@ -84,14 +84,14 @@ export function removeRefreshToken(): void {
 	notifyAuthChanged();
 }
 
-/** Simple "am I authenticated?" helper (token exists) */
+
 export function isAuthenticated(): boolean {
 	return Boolean(getAccessToken());
 }
 
-/**
- * We also remove legacy keys to avoid conflicts with old deployments.
- */
+
+
+
 export function clearTokens(): void {
 	safeRemove(ACCESS_KEY);
 	safeRemove(REFRESH_KEY);
@@ -103,9 +103,9 @@ export function clearTokens(): void {
 	notifyAuthChanged();
 }
 
-/**
- * UI logout should wipe everything related to auth.
- */
+
+
+
 export function clearAuthStorage(): void {
 	clearTokens();
 	safeRemove(USER_KEY);

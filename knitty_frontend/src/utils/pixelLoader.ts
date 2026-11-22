@@ -1,6 +1,6 @@
 import { getCookieConsent } from "../components/cookies/cookiePreferences";
 
-// Same pixel ids previously hardcoded in index.html.
+
 const META_PIXEL_ID = "4422176017804002";
 const META_SCRIPT_ID = "tresse-meta-pixel-script";
 const META_SCRIPT_SRC = "https://connect.facebook.net/en_US/fbevents.js";
@@ -35,7 +35,7 @@ function canUseDom(): boolean {
 	return typeof window !== "undefined" && typeof document !== "undefined";
 }
 
-// Injects a <script> tag at most once per `id`, regardless of how many
+
 // times this is called.
 function injectScript(src: string, id: string): void {
 	if (document.getElementById(id)) return;
@@ -47,9 +47,9 @@ function injectScript(src: string, id: string): void {
 	document.head.appendChild(script);
 }
 
-// Minimal reimplementation of Meta's bootstrap snippet: defines the fbq
-// queue stub (so calls made before fbevents.js finishes loading are
-// queued instead of dropped) and points it at the real fbq once loaded.
+
+
+
 function ensureFbqStub(): FbqFunction {
 	if (typeof window.fbq === "function") return window.fbq;
 
@@ -84,9 +84,9 @@ function loadMetaPixel(): void {
 	metaLoaded = true;
 }
 
-// Minimal reimplementation of TikTok's bootstrap snippet: defines the
-// ttq queue stub with the same method names TikTok's own snippet defines,
-// so calls made before events.js finishes loading are queued.
+
+
+
 function createTtqStub(): TtqStub {
 	const queue: unknown[][] = [];
 	const stub: Record<string, unknown> = {};
@@ -188,9 +188,9 @@ function attachConsentListener(): void {
 	listenerAttached = true;
 }
 
-// Call once on app start. Loads the pixels immediately for a returning
-// visitor who already granted marketing consent, and re-evaluates consent
-// (loading or revoking as needed) every time it changes afterwards.
+
+
+
 export function initMarketingPixels(): void {
 	if (!canUseDom()) return;
 

@@ -136,7 +136,7 @@ export default function NewsletterUnsubscribe() {
 								aria-hidden="true"
 							/>
 							<p className="policy__text">
-								Unsubscribing you from the TRESSE newsletter…
+								Unsubscribing you from the KNITTY newsletter…
 							</p>
 						</div>
 					) : null}
@@ -167,10 +167,10 @@ export default function NewsletterUnsubscribe() {
 								{state.email ? (
 									<>
 										You've been unsubscribed. <strong>{state.email}</strong>{" "}
-										will no longer receive TRESSE newsletter emails.
+										will no longer receive KNITTY newsletter emails.
 									</>
 								) : (
-									"You've been unsubscribed from the TRESSE newsletter."
+									"You've been unsubscribed from the KNITTY newsletter."
 								)}
 							</p>
 

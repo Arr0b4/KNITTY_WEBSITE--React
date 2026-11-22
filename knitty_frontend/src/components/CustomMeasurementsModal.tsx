@@ -53,7 +53,7 @@ export default function CustomMeasurementsModal({
 	useEffect(() => {
 		if (!open) return;
 
-		// Lock body scroll while the modal is open.
+		
 		const prevOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 

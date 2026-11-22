@@ -51,8 +51,8 @@ const isBrowser =
 
 const LS_KEY = "guest_cart";
 
-// Stable per-line identifier, distinct from product id + size id so two
-// lines for the same product/size with different custom measurements or
+
+
 // length don't collide.
 function createLineId(): string {
 	if (
@@ -65,8 +65,8 @@ function createLineId(): string {
 	return `line_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 }
 
-// Assigns a lineId to any item that predates this field (carts saved
-// before this change). Returns whether anything changed.
+
+
 function backfillLineIds(state: GuestCartState): boolean {
 	let changed = false;
 

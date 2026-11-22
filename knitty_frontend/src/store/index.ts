@@ -10,7 +10,7 @@ export const store = configureStore({
 		auth: authReducer,
 		serverCart: serverCartReducer,
 		wishlist: wishlistReducer,
-		cart: clientCartReducer, // Guest cart stored in localStorage (LS_KEY = "guest_cart")
+		cart: clientCartReducer, 
 	},
 });
 

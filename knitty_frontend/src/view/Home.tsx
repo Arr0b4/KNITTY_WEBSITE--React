@@ -28,7 +28,7 @@ const SUMMER_COLLECTION_PATH = "/catalog?category=woman&collection=summer";
 type ImageGlob = Record<string, string>;
 
 const allImages = import.meta.glob(
-	"../assets/images/home_page/*.{jpg,jpeg,png,webp,avif}",
+	"../assets/images/home_page/hero_*.webp",
 	{
 		eager: true,
 		query: "?url",
@@ -97,14 +97,6 @@ export default function Home() {
 		];
 	}, []);
 
-	useEffect(() => {
-		[...gallery.flat(), homePageOne, homePageTwo, homePageThree]
-			.filter(Boolean)
-			.forEach((src) => {
-				const img = new Image();
-				img.src = src;
-			});
-	}, [gallery]);
 
 	useEffect(() => {
 		let timer: number | null = null;
@@ -399,7 +391,7 @@ export default function Home() {
 
 						<div className="newsletter__header">
 							<h2 id="newsletterTitle" className="newsletter__title">
-								SUBSCRIBE TO TRESSE EMAILS
+								SUBSCRIBE TO KNITTY EMAILS
 							</h2>
 
 							<p id="newsletterSubtitle" className="newsletter__subtitle">
@@ -457,12 +449,12 @@ export default function Home() {
 									role="status"
 									aria-live="polite"
 								>
-									You’re in. Welcome to TRESSE.
+									You’re in. Welcome to KNITTY.
 								</div>
 							) : (
 								<p className="newsletter__fineprint">
 									By subscribing, you agree to receive promotional emails from
-									Tresse. Read our{" "}
+									Knitty. Read our{" "}
 									<Link className="newsletter__link" to={POLICY_TERMS}>
 										Terms
 									</Link>{" "}

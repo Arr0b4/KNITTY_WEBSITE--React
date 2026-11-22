@@ -15,5 +15,5 @@ public class ResenaService {
     public List<Resena> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Resena> buscarInternamente(Integer id) { return repository.findById(id); }
-    // Altas, cambios y bajas se agregarán con validación y autorización.
+    
 }

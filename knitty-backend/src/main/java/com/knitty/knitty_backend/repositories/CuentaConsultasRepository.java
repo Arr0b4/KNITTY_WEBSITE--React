@@ -7,7 +7,7 @@ import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
 
-/** Consultas de lectura compartidas por la web y la aplicación Android. */
+
 public interface CuentaConsultasRepository extends Repository<DetallePedido, Integer> {
     @Query("select p.id, p.nombre, p.precio from DetalleWishlist d join d.wishlist w join d.patron p where w.usuario.id = :usuarioId")
     List<Object[]> favoritos(@Param("usuarioId") Integer usuarioId);

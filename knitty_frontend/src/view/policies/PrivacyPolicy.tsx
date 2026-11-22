@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
 					</h2>
 
 					<p className="policy__text">
-						TRESSE respects your privacy and is committed to handling personal
+						KNITTY respects your privacy and is committed to handling personal
 						information responsibly. This Privacy Policy explains the types of
 						information we may collect, how we use it, when it may be shared,
 						and the choices available to you.
@@ -93,7 +93,7 @@ export default function PrivacyPolicy() {
 
 					<p className="policy__text">
 						Payments may be processed by third-party payment service providers
-						such as Stripe. TRESSE does not store full card numbers or CVV
+						such as Stripe. KNITTY does not store full card numbers or CVV
 						security codes in its own application database.
 					</p>
 

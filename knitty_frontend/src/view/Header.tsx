@@ -1,14 +1,14 @@
 import type React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { clearAuthStorage, isAuthenticated } from "../types/token";
-import { logout } from "../utils/authSlice";
 import { useAppDispatch, useAppSelector } from "../utils/hooks";
+import useKnittySession from "../hooks/useKnittySession";
+import { cerrarSesion } from "../services/authKnitty";
 
 import "../../styles/Header.css";
 
-import api from "../api/axiosInstance";
+import { obtenerPatrones } from "../services/catalogoService";
 import searchIconBlack from "../assets/icons/search-icon-black.png";
 import searchIconWhite from "../assets/icons/search-icon-white.png";
 import { clearServerCart } from "../store/serverCartSlice";
@@ -47,8 +47,9 @@ const Header: React.FC = () => {
 	const [results, setResults] = useState<SearchProduct[]>([]);
 	const searchWrapRef = useRef<HTMLDivElement | null>(null);
 
-	const user = useAppSelector((state) => state.auth.user);
-	const isAuthed = isAuthenticated();
+	const sesionKnitty = useKnittySession();
+	const usuarioKnitty = sesionKnitty?.usuario ?? null;
+	const isAuthed = Boolean(usuarioKnitty);
 
 	const serverCart = useAppSelector((s) => s.serverCart.cart);
 	const serverItems = serverCart?.items ?? [];
@@ -135,7 +136,7 @@ const Header: React.FC = () => {
 		setIsSearchOpen(false);
 		setIsMenuOpen(false);
 		setHovered(false);
-	}, []);
+	}, [location.pathname]);
 
 	useEffect(() => {
 		if (!isMenuOpen) return;
@@ -152,76 +153,89 @@ const Header: React.FC = () => {
 		};
 	}, [isMenuOpen]);
 
-	const trimmed = useMemo(() => query.trim(), [query]);
+	const searchQuery = query.trim();
 
 	useEffect(() => {
-		if (!trimmed || trimmed.length < 2) {
+		if (searchQuery.length < 2) {
 			setResults([]);
 			setSearchError(null);
-			setIsSearchOpen(false);
+			setIsSearchLoading(false);
 			return;
 		}
 
+		const requestController = new AbortController();
 		setIsSearchLoading(true);
 		setSearchError(null);
-
-		const timer = window.setTimeout(async () => {
+		const searchTimer = window.setTimeout(async () => {
 			try {
-				const res = await api.get("/products/", {
-					params: { search: trimmed, page_size: 6 },
-				});
-
-				const list: SearchProduct[] = res.data?.results ?? res.data ?? [];
-
-				setResults(Array.isArray(list) ? list : []);
+				const availablePatterns = await obtenerPatrones(requestController.signal);
+				if (requestController.signal.aborted) return;
+				const matchingPatterns = availablePatterns
+					.filter((pattern) => pattern.disponible &&
+						`${pattern.nombre} ${pattern.descripcion ?? ''}`.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()))
+					.slice(0, 6)
+					.map((pattern) => ({ id: pattern.id, name: pattern.nombre, in_stock: pattern.disponible }));
+				setResults(matchingPatterns);
 				setIsSearchOpen(true);
 			} catch {
-				setResults([]);
-				setSearchError("Search is temporarily unavailable.");
-				setIsSearchOpen(true);
+				if (!requestController.signal.aborted) {
+					setResults([]);
+					setSearchError("Search is temporarily unavailable. Try the catalog again.");
+					setIsSearchOpen(true);
+				}
 			} finally {
-				setIsSearchLoading(false);
+				if (!requestController.signal.aborted) setIsSearchLoading(false);
 			}
 		}, 250);
 
-		return () => window.clearTimeout(timer);
-	}, [trimmed]);
+		return () => {
+			window.clearTimeout(searchTimer);
+			requestController.abort();
+		};
+	}, [searchQuery]);
 
 	const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 	const closeMenu = () => setIsMenuOpen(false);
 
-	const handleLogout = () => {
-		clearAuthStorage();
-
-		dispatch(logout());
-		dispatch(clearServerCart());
-		dispatch(setCount(0));
-		dispatch(clearGuestCart());
-
-		localStorage.setItem("wishlist:ping", String(Date.now()));
-		navigate("/");
+	const handleLogout = async () => {
+		setIsUserMenuOpen(false);
+		try {
+			await cerrarSesion();
+		} catch {
+			
+		} finally {
+			dispatch(clearServerCart());
+			dispatch(setCount(0));
+			dispatch(clearGuestCart());
+			navigate("/", { replace: true });
+		}
 	};
 
 	const openSearch = () => {
-		if (trimmed.length >= 2) setIsSearchOpen(true);
+		if (searchQuery.length >= 2) setIsSearchOpen(true);
 	};
 
 	const submitSearchToCatalog = () => {
-		const q = query.trim();
+		const searchTerm = query.trim();
 
-		if (!q) return;
+		if (searchTerm.length < 2) {
+			setSearchError("Enter at least 2 characters to search.");
+			setIsSearchOpen(true);
+			return;
+		}
 
 		setIsSearchOpen(false);
-		navigate(`/catalog?search=${encodeURIComponent(q)}`);
+		navigate(`/catalog?search=${encodeURIComponent(searchTerm)}`);
 	};
 
 	const goToProduct = (productId: number) => {
 		setIsSearchOpen(false);
 		setQuery("");
-		navigate(`/product/${productId}`);
+		const selectedPattern = results.find((pattern) => pattern.id === productId);
+		if (selectedPattern) navigate(`/catalog?search=${encodeURIComponent(selectedPattern.name)}`);
 	};
 
-	const getFirstImage = (p: SearchProduct) => p.images?.[0]?.image || "";
+	const getFirstImage = (product: SearchProduct) => product.images?.[0]?.image || "";
 
 	const goToSidebarSearch = () => {
 		closeMenu();
@@ -319,7 +333,7 @@ const Header: React.FC = () => {
 
 								{!isSearchLoading &&
 								!searchError &&
-								trimmed.length >= 2 &&
+								searchQuery.length >= 2 &&
 								results.length === 0 ? (
 									<div className="search-dropdown__row search-dropdown__muted">
 										No matches
@@ -372,7 +386,7 @@ const Header: React.FC = () => {
 					</div>
 				)}
 
-				{user ? (
+				{usuarioKnitty ? (
 					<div className="user-menu-wrap" ref={userMenuWrapRef}>
 						<button
 							type="button"
@@ -383,7 +397,8 @@ const Header: React.FC = () => {
 							onClick={() => setIsUserMenuOpen((v) => !v)}
 							onKeyDown={(e) => e.key === "Escape" && setIsUserMenuOpen(false)}
 						>
-							{String(user.first_name || "").toUpperCase()}
+							<span className="user-menu__avatar" aria-hidden="true">{usuarioKnitty.nombre.slice(0, 1).toUpperCase()}</span>
+							<span className="user-menu__identity"><span className="user-menu__signed-in">SIGNED IN</span><span className="user-menu__name">{usuarioKnitty.nombre}</span></span>
 							<span className="user-menu__caret" aria-hidden>
 								▾
 							</span>
@@ -415,7 +430,7 @@ const Header: React.FC = () => {
 									type="button"
 									className="user-menu__item user-menu__logout"
 									role="menuitem"
-									onClick={handleLogout}
+									onClick={() => { void handleLogout(); }}
 								>
 									LOG OUT
 								</button>
@@ -556,7 +571,7 @@ const Header: React.FC = () => {
 								</button>
 
 								<Link
-									to={user ? "/dashboard" : "/login-choice"}
+									to={usuarioKnitty ? "/dashboard" : "/login-choice"}
 									className="account-link"
 									onClick={closeMenu}
 								>

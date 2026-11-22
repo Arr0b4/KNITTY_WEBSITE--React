@@ -79,10 +79,10 @@ function getLoginErrorMessage(error: unknown): string {
 		return "Something went wrong. Please try again.";
 	}
 
-	// loginUser() in api/auth.ts already unwraps AxiosError into a plain
-	// Error carrying the extracted server message (see getErrorMessage
-	// there), so in practice this is the branch that actually runs. Use
-	// that message instead of a generic "network error" fallback.
+	
+	
+	
+	
 	if (error instanceof Error && error.message.trim()) {
 		return error.message.trim();
 	}
@@ -169,12 +169,11 @@ export default function Authorization() {
 				<div className="authorization__left">
 					<div className="authorization__content">
 						<h2 className="authorization__title">
-							ENJOY THE BEST EXPERIENCE WITH&nbsp;US
+							WELCOME BACK TO KNITTY
 						</h2>
 
 						<p className="authorization__subtitle">
-							Sign in to enjoy a personalized experience and get access to all
-							our services.
+							Sign in to explore your saved patterns and pick up where you left off.
 						</p>
 
 						<form

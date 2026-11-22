@@ -58,10 +58,10 @@ function normalizeUser(input: unknown): User | null {
 	};
 }
 
-/**
- * We keep user parsing here because it's UI/Redux state related,
- * but all token storage is delegated to token utils (single source of truth).
- */
+
+
+
+
 function readStoredUser(): User | null {
 	if (!isBrowser) return null;
 
@@ -120,7 +120,7 @@ const authSlice = createSlice({
 			state.user = safeUser;
 			state.isLoggedIn = true;
 
-			// Token storage (single source of truth)
+			
 			setAccessToken(safeToken);
 
 			if (safeRefresh) {

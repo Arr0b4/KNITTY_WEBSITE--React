@@ -2,7 +2,7 @@ import axiosInstance from "../api/axiosInstance";
 
 export type SubscribeSource = "modal" | "footer" | "unsubscribe" | "unknown";
 
-// Persisted timestamps (ms) used to control newsletter modal frequency across sessions.
+
 const DISMISS_KEY = "tresse:newsletter:lastDismissedAt";
 const SUBSCRIBED_KEY = "tresse:newsletter:lastSubscribedAt";
 
@@ -75,8 +75,8 @@ function isCooldownPassed(key: string, cooldownDays: number): boolean {
 	return Date.now() - last > daysToMs(cooldownDays);
 }
 
-// Centralized visibility rules for newsletter modal.
-// Intentionally blocks logged-in users and respects dismiss/subscription cooldowns.
+
+
 export function canShowNewsletterModal(isLoggedIn: boolean): boolean {
 	if (isLoggedIn) return false;
 
@@ -90,8 +90,8 @@ export function canShowNewsletterModal(isLoggedIn: boolean): boolean {
 	return isCooldownPassed(DISMISS_KEY, DISMISS_COOLDOWN_DAYS);
 }
 
-// Attempts to extract the most user-friendly error message
-// from various backend response formats (DRF-style, field errors, plain strings).
+
+
 function extractBestErrorMessage(data: unknown): string | null {
 	if (isString(data)) return data;
 

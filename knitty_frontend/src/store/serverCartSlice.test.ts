@@ -38,10 +38,10 @@ const mockedApi = api as unknown as {
 
 const mockedGetToken = getAccessToken as unknown as ReturnType<typeof vi.fn>;
 
-// Reducers are combined up front so configureStore receives a single Reducer
-// rather than a ReducersMapObject. Passing the map inline together with an
-// untyped preloadedState makes TS resolve the reducer option to Reducer<S>
-// only, which triggers TS2353 on the first key of the object literal.
+
+
+
+
 const rootReducer = combineReducers({
 	auth: authReducer,
 	serverCart: reducer,
@@ -140,10 +140,10 @@ describe("addCartItem thunk", () => {
 		);
 	});
 
-	// The backend reads product_size_id only (CartItemAPIView.post) and returns
-	// 400 for genuine problems too — out of stock, unavailable product, quantity
-	// above the remaining stock. A single request must surface that message
-	// as-is rather than being retried under a different field name.
+	
+	
+	
+	
 	it("does not retry on a 400 and surfaces the server error", async () => {
 		const badRequestError = {
 			response: {
@@ -335,7 +335,7 @@ describe("mergeGuestCart thunk", () => {
 			"/products/cart/items/",
 			expect.objectContaining({ product_size_id: 10, quantity: 2 }),
 		);
-		// после успешного merge гостевая корзина должна очиститься
+		
 		expect(store.getState().cart.items).toEqual([]);
 	});
 
@@ -412,9 +412,9 @@ describe("mergeGuestCart thunk", () => {
 		expect(store.getState().cart.items).toEqual([]);
 	});
 
-	// custom_length_cm and custom_length_surcharge are read_only on
-	// CartItemSerializer and snapshotted server-side from the product, so the
-	// client only needs to forward the custom_length_selected flag.
+	
+	
+	
 	it("forwards the custom length flag when merging", async () => {
 		mockedGetToken.mockReturnValue("fake-token");
 		mockedApi.post.mockResolvedValue({ data: { id: 1 } });

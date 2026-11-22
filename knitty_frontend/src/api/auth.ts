@@ -22,7 +22,7 @@ function getErrorMessage(error: unknown, fallback: string): string {
 	if (typeof data === "object" && data !== null) {
 		const record = data as Record<string, unknown>;
 
-		// DRF: detail might be string OR string[]
+		
 		const detail = record.detail;
 		if (typeof detail === "string" && detail.trim()) {
 			return detail.trim();
@@ -95,10 +95,10 @@ export async function registerUser(
 
 // -------------------- ACCOUNT RESTORE --------------------
 
-/**
- * Request account restore email (generic response, no user existence leak)
- * Backend: POST /api/accounts/restore/request/
- */
+
+
+
+
 export async function requestAccountRestore(
 	email: string,
 ): Promise<{ message: string }> {
@@ -115,10 +115,10 @@ export async function requestAccountRestore(
 	}
 }
 
-/**
- * Confirm account restore (activate + optionally set new password)
- * Backend: POST /api/accounts/restore/confirm/
- */
+
+
+
+
 export async function confirmAccountRestore(params: {
 	uidb64: string;
 	token: string;

@@ -90,7 +90,7 @@ export default function AccountRestore() {
 						Account Reactivation
 					</h1>
 					<p className="accountRestore__text">
-						Set a new password to restore access to your TRESSE account.
+						Set a new password to restore access to your KNITTY account.
 					</p>
 				</header>
 

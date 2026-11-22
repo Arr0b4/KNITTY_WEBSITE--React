@@ -15,5 +15,5 @@ public class PublicacionService {
     public List<Publicacion> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Publicacion> buscarInternamente(Integer id) { return repository.findById(id); }
-    // Altas, cambios y bajas se agregarán con validación y autorización.
+    
 }

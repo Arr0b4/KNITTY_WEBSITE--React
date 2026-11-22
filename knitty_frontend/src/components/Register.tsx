@@ -104,10 +104,10 @@ function getServerMessage(error: unknown): string {
 		return "Registration failed. Please try again.";
 	}
 
-	// registerUser() in api/auth.ts already unwraps AxiosError into a plain
-	// Error carrying the extracted server message (see getErrorMessage
-	// there), so in practice this is the branch that actually runs. Use
-	// that message instead of a generic fallback.
+	
+	
+	
+	
 	if (error instanceof Error && error.message.trim()) {
 		return error.message.trim();
 	}

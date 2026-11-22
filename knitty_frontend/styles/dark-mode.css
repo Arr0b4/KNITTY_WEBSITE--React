@@ -70,7 +70,7 @@
 	color: #ededed;
 }
 
-/* Header & navigation in dark mode */
+
 [data-theme="dark"] .header .bar.dark {
 	background: #ededed;
 }
@@ -158,7 +158,7 @@
 	border: 1px solid rgb(255 255 255 / 14%);
 }
 
-/* Primary buttons in dark mode */
+
 [data-theme="dark"] .auth__submit,
 [data-theme="dark"] .register__submit,
 [data-theme="dark"] .checkout__submit,
@@ -268,3 +268,47 @@
 	color: #ededed;
 }
 
+
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --error: #ff9a9a;
+  --knitty-accent: #d5ac91;
+  --knitty-accent-contrast: #1b1615;
+}
+[data-theme="dark"] .knitty-buscar input,
+[data-theme="dark"] .knitty-catalogo__filtros button,
+[data-theme="dark"] .knitty-catalogo__aviso button {
+  background: #252328;
+  border-color: #6e6265;
+  color: #f6f0e9;
+}
+[data-theme="dark"] .knitty-buscar button,
+[data-theme="dark"] .register__cta--primary,
+[data-theme="dark"] .authorization__cta--primary,
+[data-theme="dark"] .dashboard__button--primary {
+  background: var(--knitty-accent);
+  color: var(--knitty-accent-contrast);
+  border-color: var(--knitty-accent);
+}
+[data-theme="dark"] .knitty-buscar button:hover,
+[data-theme="dark"] .register__cta--primary:hover,
+[data-theme="dark"] .authorization__cta--primary:hover {
+  background: #e8c4ab;
+  color: #1b1615;
+}
+[data-theme="dark"] .knitty-catalogo__filtros .knitty-catalogo__limpiar {
+  background: transparent;
+  color: #f6f0e9;
+}
+[data-theme="dark"] input[type="checkbox"],
+[data-theme="dark"] input[type="radio"] { accent-color: var(--knitty-accent); }
+[data-theme="dark"] .cookieModal__option--clickable { color: #f6f0e9; }
+[data-theme="dark"] .cookieBtn--dark { background: var(--knitty-accent); color: var(--knitty-accent-contrast); }
+[data-theme="dark"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--knitty-accent);
+  outline-offset: 3px;
+}
+[data-theme="dark"] .header .user-menu__btn { color: #f6f0e9; border-color: rgba(246,240,233,.65); }
+[data-theme="dark"] .header .user-menu__btn:hover { background: rgba(246,240,233,.12); }
+[data-theme="dark"] .knitty-cuenta__sesion { color: #eac3a7; }

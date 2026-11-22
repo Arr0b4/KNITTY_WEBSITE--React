@@ -1,5 +1,5 @@
-// API pública del backend Spring Boot; las funciones privadas de compra y sesión
-// se implementarán cuando existan endpoints seguros en Java.
+
+
 export type CategoriaKnitty = { id: number; nombre: string; descripcion: string | null };
 export type PatronKnitty = {
   id: number;

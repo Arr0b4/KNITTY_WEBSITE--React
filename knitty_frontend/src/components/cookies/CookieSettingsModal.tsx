@@ -22,7 +22,7 @@ export default function CookieSettingsModal({
 	useDialogDismiss(overlayRef, contentRef, onClose);
 
 	useEffect(() => {
-		// Lock body scroll while the modal is open.
+		
 		const prevOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
 
@@ -55,7 +55,7 @@ export default function CookieSettingsModal({
 				</h2>
 
 				<p className="cookieModal__text">
-					Manage how TRESSE uses optional cookies. Necessary cookies are always
+					Manage how KNITTY uses optional cookies. Necessary cookies are always
 					active because they keep the store secure and functional.
 				</p>
 

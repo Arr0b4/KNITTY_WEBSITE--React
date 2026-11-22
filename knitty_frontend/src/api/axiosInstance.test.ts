@@ -1,10 +1,10 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// setAccessToken/setRefreshToken are spied on (not delegated to real
-// storage) so tests can assert on what was stored without depending on
-// localStorage state; getAccessToken/getRefreshToken are controlled per
-// test to script what's "currently in storage" when a refresh is needed.
+
+
+
+
 vi.mock("../types/token", () => ({
 	getAccessToken: vi.fn(),
 	getRefreshToken: vi.fn(),
@@ -33,9 +33,9 @@ const mockedSetRefreshToken = setRefreshToken as unknown as ReturnType<
 	typeof vi.fn
 >;
 
-// A scriptable fake transport so requests through `axiosInstance` never hit
-// the network, and the real (unmocked) interceptors run against it exactly
-// as they would in production.
+
+
+
 type FakeAdapter = (config: InternalAxiosRequestConfig) => Promise<unknown>;
 
 let currentAdapter: FakeAdapter = () =>
@@ -45,10 +45,10 @@ let currentAdapter: FakeAdapter = () =>
 axiosInstance.defaults.adapter = (config: InternalAxiosRequestConfig) =>
 	currentAdapter(config);
 
-// Adapters are only responsible for the transport step — real ones (xhr,
-// http) reject with an AxiosError themselves for a non-2xx status; axios's
-// core dispatch doesn't do that validation for you. Mirror that here so the
-// response interceptor under test sees exactly what it would in production.
+
+
+
+
 function respond(status: number, data: unknown = {}): FakeAdapter {
 	return (config) => {
 		const response = { data, status, statusText: "", headers: {}, config };
@@ -69,8 +69,8 @@ function respond(status: number, data: unknown = {}): FakeAdapter {
 	};
 }
 
-// Matches by substring against config.url, since axios may or may not have
-// already combined baseURL into it by the time the adapter runs.
+
+
 function scriptByUrl(script: Record<string, FakeAdapter[]>): FakeAdapter {
 	const counts: Record<string, number> = {};
 	return (config) => {
@@ -146,7 +146,7 @@ describe("axiosInstance - 401 on a protected request", () => {
 		const p1 = axiosInstance.get("/accounts/profile/");
 		const p2 = axiosInstance.get("/accounts/orders/");
 
-		// Let both 401s land and queue on the in-flight refresh before it
+		
 		// resolves.
 		await new Promise((r) => setTimeout(r, 0));
 		resolveRefresh({ data: { access: "new-access" } });

@@ -28,3 +28,6 @@ body {
 	height: var(--header-height);
 	flex: 0 0 auto;
 }
+
+.skip-to-content { position: fixed; top: -5rem; left: 1rem; z-index: 99999; padding: .75rem 1rem; background: #fff6e9; color: #25201d; border: 2px solid currentColor; border-radius: .35rem; }
+.skip-to-content:focus { top: 1rem; }

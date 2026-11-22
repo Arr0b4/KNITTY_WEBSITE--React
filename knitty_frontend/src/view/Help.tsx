@@ -1,10 +1,8 @@
-import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import "../../styles/Help.css";
-import type { RootState } from "../store";
+import useKnittySession from "../hooks/useKnittySession";
 
 const ORDERS_PATH = "/orders";
-const _PROFILE_PATH = "/dashboard";
 const LOGIN_CHOICE_PATH = "/login-choice";
 
 const POLICY_PRIVACY = "/policies/privacy-policy";
@@ -15,7 +13,8 @@ const POLICY_ACCESSIBILITY = "/policies/accessibility-statement";
 
 export default function Help() {
 	const navigate = useNavigate();
-	const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
+	const sesion = useKnittySession();
+	const isLoggedIn = Boolean(sesion);
 
 	const goAuthOr = (path: string) => {
 		navigate(isLoggedIn ? path : LOGIN_CHOICE_PATH);

@@ -29,7 +29,7 @@ axiosInstance.interceptors.request.use((config) => {
 	return config;
 });
 
-// Endpoints that must NOT trigger global unauthorized handling (public auth flows)
+
 const NO_AUTH = [
 	"/token/",
 	"/token/refresh/",
@@ -45,19 +45,19 @@ export const setOnUnauthorized = (cb: (() => void) | null) => {
 	onUnauthorized = cb;
 };
 
-/* ================= Refresh logic =================
- *
- * On a 401 for a request that isn't one of the public NO_AUTH auth flows,
- * try once to refresh the access token and replay the original request
- * before giving up. The backend has ROTATE_REFRESH_TOKENS and
- * BLACKLIST_AFTER_ROTATION enabled — the refresh token used here is
- * blacklisted the moment it's used, so the rotated refresh token in the
- * response must be stored too, or the *next* refresh will fail.
- *
- * The refresh call itself goes through the plain `axios` module rather than
- * `axiosInstance`, so it never runs through these same interceptors (no risk
- * of it recursively triggering another 401/refresh cycle).
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 type RefreshResponse = { access: string; refresh?: string };
 
@@ -150,7 +150,7 @@ axiosInstance.interceptors.response.use(
 	},
 );
 
-// Derives media/static root from API base URL (strip trailing /api)
+
 export const getMediaRoot = () => {
 	const b = String(axiosInstance.defaults.baseURL || "").replace(/\/$/, "");
 	return b.endsWith("/api") ? b.slice(0, -4) : b;
