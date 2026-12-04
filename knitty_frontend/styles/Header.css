@@ -83,25 +83,12 @@
 	background: var(--c-black);
 }
 
-.bar.top {
-	width: 50px;
-}
-
-.bar.middle {
-	width: 40px;
-}
-
-.bar.bottom {
-	width: 30px;
-}
-
-.hamburger.hover-animate .top {
-	width: 30px;
-}
-
-.hamburger.hover-animate .bottom {
-	width: 50px;
-}
+/* Original KNITTY stepped lines and hover animation. */
+.bar.top { width: 50px; }
+.bar.middle { width: 40px; }
+.bar.bottom { width: 30px; }
+.hamburger.hover-animate .top { width: 30px; }
+.hamburger.hover-animate .bottom { width: 50px; }
 
 /* =========================================================================
    LOGO
@@ -811,25 +798,11 @@
 		width: 44px;
 	}
 
-	.bar.top {
-		width: 44px;
-	}
-
-	.bar.middle {
-		width: 34px;
-	}
-
-	.bar.bottom {
-		width: 26px;
-	}
-
-	.hamburger.hover-animate .top {
-		width: 26px;
-	}
-
-	.hamburger.hover-animate .bottom {
-		width: 44px;
-	}
+	.bar.top { width: 44px; }
+	.bar.middle { width: 34px; }
+	.bar.bottom { width: 26px; }
+	.hamburger.hover-animate .top { width: 26px; }
+	.hamburger.hover-animate .bottom { width: 44px; }
 
 	.sidebar-menu {
 		width: 74vw;
@@ -876,11 +849,21 @@
 
 @media (width <= 520px) {
 	.header .logo {
-		font-size: 38px;
+		font-size: 30px;
+		letter-spacing: 0.06em;
 	}
 
 	.shopping-bag {
 		font-size: 11px;
+	}
+
+	.help-button,
+	.shopping-bag {
+		display: none;
+	}
+
+	.left-section {
+		gap: 10px;
 	}
 
 	.sidebar-menu {
@@ -940,3 +923,44 @@
 .header .user-menu__signed-in { font-size: 9px; letter-spacing: .13em; opacity: .78; }
 .header .user-menu__name { font-size: 13px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 900px) { .header .user-menu__signed-in { display: none; } .header .user-menu__name { max-width: 76px; } }
+
+@media (width <= 420px) {
+	.header {
+		padding: 0 10px;
+	}
+
+	.header .logo {
+		font-size: 26px;
+		letter-spacing: 0.05em;
+	}
+
+	.hamburger {
+		width: 38px;
+		gap: 5px;
+	}
+
+	.bar.top {
+		width: 30px;
+	}
+
+	.bar.middle {
+		width: 22px;
+	}
+
+	.bar.bottom {
+		width: 16px;
+	}
+
+	.hamburger.hover-animate .top { width: 16px; }
+	.hamburger.hover-animate .bottom { width: 30px; }
+
+	.search-icon-btn {
+		width: 22px;
+		height: 22px;
+	}
+
+	.search-icon {
+		width: 16px;
+		height: 16px;
+	}
+}

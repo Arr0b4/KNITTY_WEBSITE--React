@@ -92,7 +92,7 @@ export default function AccessibilityStatement() {
 
 					<p className="policy__text">
 						If you experience difficulty accessing content, using a feature, or
-						completing a purchase, please contact us. We will make reasonable
+						opening a crochet pattern, please contact us. We will make reasonable
 						efforts to provide assistance or information through an alternative
 						method where appropriate.
 					</p>

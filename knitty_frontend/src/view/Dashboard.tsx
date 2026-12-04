@@ -163,10 +163,10 @@ export default function Dashboard() {
 			}
 		};
 
-		
-		
-		
-		
+		// Close when the click starts on the overlay itself, not the modal
+		// content (attached imperatively so the overlay stays a plain,
+		// non-interactive backdrop for assistive tech; Escape above is the
+		// keyboard-equivalent way to close the modal).
 		const onOverlayMouseDown = (e: MouseEvent) => {
 			if (e.target === overlayRef.current) setIsDeleteOpen(false);
 		};

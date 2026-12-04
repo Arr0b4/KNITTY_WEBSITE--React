@@ -15,5 +15,5 @@ public class WishlistService {
     public List<Wishlist> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Wishlist> buscarInternamente(Integer id) { return repository.findById(id); }
-    
+    // Altas, cambios y bajas se agregarán con validación y autorización.
 }

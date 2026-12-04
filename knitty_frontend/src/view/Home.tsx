@@ -4,8 +4,6 @@ import { Link } from "react-router-dom";
 
 import "../../styles/Home.css";
 
-import discountVideo from "../assets/images/home_page/15_first_order.mp4";
-import discountVideoMobile from "../assets/images/home_page/15_first_order_mob.mp4";
 import homePageOne from "../assets/images/home_page/homepage_1.jpg";
 import homePageTwo from "../assets/images/home_page/homepage_2.jpg";
 import homePageThree from "../assets/images/home_page/homepage_3.jpg";
@@ -22,8 +20,8 @@ const CYCLE_PAUSE_MS = 2000;
 
 const POLICY_PRIVACY = "/policies/privacy-policy";
 const POLICY_TERMS = "/policies/terms-of-service";
-const WOMEN_CATALOG_PATH = "/catalog?category=woman";
-const SUMMER_COLLECTION_PATH = "/catalog?category=woman&collection=summer";
+const WOMEN_CATALOG_PATH = "/catalog?category=clothes";
+const SUMMER_COLLECTION_PATH = "/catalog?category=clothes";
 
 type ImageGlob = Record<string, string>;
 
@@ -275,35 +273,11 @@ export default function Home() {
 				</div>
 			</header>
 
-			<section className="home-discount" aria-label="First order discount">
-				<video
-					className="home-discount__video home-discount__video--desktop"
-					autoPlay
-					muted
-					loop
-					playsInline
-					preload="metadata"
-					aria-hidden="true"
-					tabIndex={-1}
-				>
-					<source src={discountVideo} type="video/mp4" />
-				</video>
+            <section className="knitty-home-free" aria-label="Free crochet patterns">
+              <p>CREATED TO SHARE · FREE PATTERNS FOR EVERYONE</p>
+            </section>
 
-				<video
-					className="home-discount__video home-discount__video--mobile"
-					autoPlay
-					muted
-					loop
-					playsInline
-					preload="metadata"
-					aria-hidden="true"
-					tabIndex={-1}
-				>
-					<source src={discountVideoMobile} type="video/mp4" />
-				</video>
-			</section>
-
-			<section className="home-collection" aria-label="Women collection">
+			<section className="home-collection" aria-label="Crochet clothes collection">
 				<article className="home-collection__panel home-collection__panel--one">
 					<img
 						className="home-collection__image"
@@ -318,7 +292,7 @@ export default function Home() {
 					<div className="home-collection__content home-collection__content--left">
 						<p className="home-collection__eyebrow">KNITTY PATTERNS</p>
 						<h2 className="home-collection__title">CREATIVELY KNITTING</h2>
-						<p className="home-collection__text">YOUTHFUL. CUTE. TIMELESS.</p>
+						<p className="home-collection__text">FREE TO MAKE. MADE TO SHARE.</p>
 
 						<Link className="home-collection__link" to={SUMMER_COLLECTION_PATH}>
 							DISCOVER NOW

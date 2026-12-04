@@ -27,7 +27,7 @@
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.1;
   font-weight: 500;
-  letter-spacing: var(--track-sm);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin: 0;
 }
@@ -101,4 +101,16 @@
   .knitty-catalogo__encabezado { align-items: flex-start; }
   .knitty-buscar { width: 100%; }
   .knitty-buscar button { padding-inline: 14px; }
+}
+
+/* Pattern thumbnails use the existing KNITTY catalog grid and typography. */
+.knitty-patron__image-link{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
+.knitty-patron__imagen{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.knitty-patron__image-link:hover .knitty-patron__imagen{transform:scale(1.035)}
+.knitty-patron__title,.knitty-patron__nivel a{color:inherit;text-decoration:none}
+.knitty-patron__title:hover,.knitty-patron__nivel a:hover{text-decoration:underline}
+
+
+.knitty-catalogo__encabezado h1 {
+  overflow-wrap: anywhere;
 }

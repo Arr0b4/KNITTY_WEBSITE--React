@@ -12,33 +12,12 @@ export default function About() {
 				</h1>
 			</section>
 
-			<section className="about__content">
-				<p>
-					Knitty began quietly as a personal hobby, not a business plan. It
-					started with yarn, needles, and long evenings spent learning how
-					patience turns into form.
-				</p>
-
-				<p>
-					What began as simple handmade pieces for friends slowly grew into
-					something more intentional. Each garment carried time, attention, and
-					the unmistakable character of human hands.
-				</p>
-
-				<p>
-					We believe knitwear should feel personal. Not rushed. Not
-					mass-produced. Every piece is created in small quantities, designed to
-					last beyond seasons and trends.
-				</p>
-
-				<p>
-					Knitty is not about fast fashion. It’s about choosing quality, slowing
-					down, and wearing something made with care from the first stitch to
-					the final detail.
-				</p>
-
-				<p className="about__signature">KNITTY</p>
-			</section>
+            <section className="about__content">
+              <p>KNITTY was created for people who love crochet and sharing what they make.</p>
+              <p>Explore free patterns, save the designs you want to try, and find step-by-step guides to help you along the way.</p>
+              <p>Every maker has something different to contribute. Share your own patterns and discover the people behind other designs.</p>
+              <p className="about__signature">KNITTY</p>
+            </section>
 		</main>
 	);
 }

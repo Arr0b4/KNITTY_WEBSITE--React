@@ -209,7 +209,7 @@ export default function Cart() {
 
 				await dispatch(serverCart.fetchCart());
 			} catch {
-				
+				// Keep guest cart if merge fails.
 			}
 		};
 

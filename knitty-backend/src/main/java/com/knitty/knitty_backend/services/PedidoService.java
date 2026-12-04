@@ -15,5 +15,5 @@ public class PedidoService {
     public List<Pedido> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Pedido> buscarInternamente(Integer id) { return repository.findById(id); }
-    
+    // Altas, cambios y bajas se agregarán con validación y autorización.
 }

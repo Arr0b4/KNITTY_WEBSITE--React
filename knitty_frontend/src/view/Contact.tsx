@@ -14,7 +14,7 @@ export default function Contact() {
 
 			<section className="contact__content">
 				<p>
-					If you have questions about an order, sizing, delivery, or custom
+					If you have questions about a guide, a pattern, an upload, or custom
 					pieces, feel free to reach out.
 				</p>
 

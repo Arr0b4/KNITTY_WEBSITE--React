@@ -312,3 +312,44 @@
 [data-theme="dark"] .header .user-menu__btn { color: #f6f0e9; border-color: rgba(246,240,233,.65); }
 [data-theme="dark"] .header .user-menu__btn:hover { background: rgba(246,240,233,.12); }
 [data-theme="dark"] .knitty-cuenta__sesion { color: #eac3a7; }
+
+/* Community / catalog buttons added in the new free-pattern features */
+[data-theme="dark"] .dashboard__button,
+[data-theme="dark"] .knitty-action,
+[data-theme="dark"] .knitty-catalogo__filtros button,
+[data-theme="dark"] .knitty-catalogo__aviso button {
+	background-color: transparent;
+	color: #ededed;
+	border-color: rgb(255 255 255 / 28%);
+}
+
+[data-theme="dark"] .dashboard__button:hover,
+[data-theme="dark"] .knitty-action:hover,
+[data-theme="dark"] .knitty-catalogo__filtros button:hover,
+[data-theme="dark"] .knitty-catalogo__aviso button:hover {
+	background-color: rgb(255 255 255 / 7%);
+	border-color: rgb(255 255 255 / 46%);
+}
+
+[data-theme="dark"] .dashboard__button--primary,
+[data-theme="dark"] .knitty-action--primary,
+[data-theme="dark"] .knitty-buscar button {
+	background-color: #ededed;
+	color: #111113;
+	border-color: #ededed;
+}
+
+[data-theme="dark"] .dashboard__button--primary:hover,
+[data-theme="dark"] .knitty-action--primary:hover,
+[data-theme="dark"] .knitty-buscar button:hover {
+	background-color: #ffffff;
+	color: #111113;
+}
+
+[data-theme="dark"] .knitty-delete-pattern {
+	color: #c8c8cc;
+}
+
+[data-theme="dark"] .knitty-delete-pattern:hover {
+	color: #ffffff;
+}

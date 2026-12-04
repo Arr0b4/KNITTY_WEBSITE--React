@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  obtenerCategorias,
-  obtenerPatrones,
-  type CategoriaKnitty,
-  type PatronKnitty,
-} from '../services/catalogoService';
+import { listCategories, listPatterns, type Category, type Pattern } from '../api/knitty';
 import '../../styles/CatalogoPatrones.css';
+import { getPatternDisplayName } from '../utils/patternPresentation';
+import PatternCard from './PatternCard';
 
 const MAX_SEARCH_LENGTH = 80;
 
@@ -22,8 +19,8 @@ function actualizarParametro(
 }
 
 export default function CatalogoPatrones() {
-  const [patrones, setPatrones] = useState<PatronKnitty[]>([]);
-  const [categorias, setCategorias] = useState<CategoriaKnitty[]>([]);
+  const [patrones, setPatrones] = useState<Pattern[]>([]);
+  const [categorias, setCategorias] = useState<Category[]>([]);
   const [cargando, setCargando] = useState(true);
   const [errorConexion, setErrorConexion] = useState('');
   const [errorBusqueda, setErrorBusqueda] = useState('');
@@ -42,8 +39,8 @@ export default function CatalogoPatrones() {
     setErrorConexion('');
 
     Promise.all([
-      obtenerPatrones(controladorPeticion.signal),
-      obtenerCategorias(controladorPeticion.signal),
+      listPatterns(),
+      listCategories(),
     ])
       .then(([patronesDisponibles, categoriasDisponibles]) => {
         setPatrones(patronesDisponibles);
@@ -70,7 +67,7 @@ export default function CatalogoPatrones() {
     return patrones.filter((patronDisponible) => {
       if (!patronDisponible.disponible) return false;
       if (categoriaSeleccionada && patronDisponible.idCategoria !== categoriaActual?.id) return false;
-      const informacionPatron = `${patronDisponible.nombre} ${patronDisponible.descripcion ?? ''}`.toLocaleLowerCase();
+      const informacionPatron = `${getPatternDisplayName(patronDisponible)} ${patronDisponible.nombre} ${patronDisponible.descripcion ?? ''}`.toLocaleLowerCase();
       return !textoNormalizado || informacionPatron.includes(textoNormalizado);
     });
   }, [patrones, busquedaAplicada, categoriaActual?.id, categoriaSeleccionada]);
@@ -156,16 +153,8 @@ export default function CatalogoPatrones() {
       )}
       {!cargando && !errorConexion && (
         <div className="knitty-grid">
-          {patronesVisibles.map((patron) => (
-            <article className="knitty-patron" key={patron.id}>
-              <div className="knitty-placeholder" aria-hidden="true" />
-              <div className="knitty-patron-body">
-                <h2>{patron.nombre}</h2>
-                <p>{patron.descripcion}</p>
-                <p className="knitty-patron__nivel">{patron.nivelDificultad ?? 'Level not specified'}</p>
-                <strong>{Number(patron.precio).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })}</strong>
-              </div>
-            </article>
+          {patronesVisibles.map((pattern) => (
+            <PatternCard key={pattern.id} pattern={pattern} showDescription showAuthor showFreeLabel />
           ))}
         </div>
       )}

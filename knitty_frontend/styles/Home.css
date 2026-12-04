@@ -403,3 +403,5 @@
 		width: 100%;
 	}
 }
+
+.knitty-home-free{padding:clamp(30px,5vw,72px) 20px;text-align:center;background:var(--surface);color:var(--text);font-family:var(--font-luxury);letter-spacing:.18em;font-size:clamp(11px,1.2vw,17px)}

@@ -14,7 +14,7 @@ public class CategoriaController {
     public record Vista(Integer id, String nombre, String descripcion) {}
     private static Vista map(Categoria e) { return new Vista(e.getId(), e.getNombre(), e.getDescripcion()); }
     @GetMapping
-    public List<Vista> listar() { return service.listarInternamente().stream().map(CategoriaController::map).toList(); }
+    public List<Vista> listar() { return service.listarInternamente().stream().filter(c -> java.util.Set.of("Clothes", "Complements", "Home", "Plushies").contains(c.getNombre())).map(CategoriaController::map).toList(); }
     @GetMapping("/{id}")
     public ResponseEntity<Vista> obtener(@PathVariable Integer id) {
         return service.buscarInternamente(id).map(CategoriaController::map)

@@ -386,3 +386,21 @@
 	}
 }
 .knitty-cuenta__sesion { font-size: 13px; letter-spacing: .035em; color: #5a6848; }
+
+/* Quiet destructive action: no black filled button in the published patterns list. */
+.knitty-delete-pattern {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: var(--track-lg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.knitty-delete-pattern:hover { color: var(--text); }
+.knitty-delete-pattern:disabled { opacity: .5; cursor: wait; }
+.knitty-delete-pattern:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }

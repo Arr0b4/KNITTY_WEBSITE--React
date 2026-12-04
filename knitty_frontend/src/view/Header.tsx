@@ -2,21 +2,19 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { useAppDispatch, useAppSelector } from "../utils/hooks";
+
 import useKnittySession from "../hooks/useKnittySession";
 import { cerrarSesion } from "../services/authKnitty";
 
 import "../../styles/Header.css";
 
-import { obtenerPatrones } from "../services/catalogoService";
+import { listPatterns } from "../api/knitty";
+import { getPatternDisplayName } from "../utils/patternPresentation";
 import searchIconBlack from "../assets/icons/search-icon-black.png";
 import searchIconWhite from "../assets/icons/search-icon-white.png";
-import { clearServerCart } from "../store/serverCartSlice";
-import { setCount } from "../store/wishListSlice";
-import {
-	clearCart as clearGuestCart,
-	selectGuestCartCount,
-} from "../utils/cartSlice";
+
+
+
 
 type SearchProduct = {
 	id: number;
@@ -27,7 +25,7 @@ type SearchProduct = {
 };
 
 const Header: React.FC = () => {
-	const dispatch = useAppDispatch();
+	
 	const navigate = useNavigate();
 	const location = useLocation();
 
@@ -49,13 +47,8 @@ const Header: React.FC = () => {
 
 	const sesionKnitty = useKnittySession();
 	const usuarioKnitty = sesionKnitty?.usuario ?? null;
-	const isAuthed = Boolean(usuarioKnitty);
 
-	const serverCart = useAppSelector((s) => s.serverCart.cart);
-	const serverItems = serverCart?.items ?? [];
-	const serverCount = serverItems.reduce((sum, it) => sum + it.quantity, 0);
-	const guestCount = useAppSelector(selectGuestCartCount);
-	const cartCount = isAuthed ? serverCount : guestCount;
+	
 
 	const [theme, setTheme] = useState<string>(() => {
 		if (typeof document !== "undefined") {
@@ -168,13 +161,13 @@ const Header: React.FC = () => {
 		setSearchError(null);
 		const searchTimer = window.setTimeout(async () => {
 			try {
-				const availablePatterns = await obtenerPatrones(requestController.signal);
+				const availablePatterns = await listPatterns();
 				if (requestController.signal.aborted) return;
 				const matchingPatterns = availablePatterns
 					.filter((pattern) => pattern.disponible &&
-						`${pattern.nombre} ${pattern.descripcion ?? ''}`.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()))
+						`${getPatternDisplayName(pattern)} ${pattern.nombre} ${pattern.descripcion ?? ''}`.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()))
 					.slice(0, 6)
-					.map((pattern) => ({ id: pattern.id, name: pattern.nombre, in_stock: pattern.disponible }));
+					.map((pattern) => ({ id: pattern.id, name: getPatternDisplayName(pattern), in_stock: pattern.disponible }));
 				setResults(matchingPatterns);
 				setIsSearchOpen(true);
 			} catch {
@@ -204,9 +197,9 @@ const Header: React.FC = () => {
 		} catch {
 			
 		} finally {
-			dispatch(clearServerCart());
-			dispatch(setCount(0));
-			dispatch(clearGuestCart());
+			
+			
+			
 			navigate("/", { replace: true });
 		}
 	};
@@ -419,11 +412,7 @@ const Header: React.FC = () => {
 									className="user-menu__item"
 									role="menuitem"
 								>
-									WISHLIST
-								</Link>
-
-								<Link to="/orders" className="user-menu__item" role="menuitem">
-									ORDERS
+									SAVED PATTERNS
 								</Link>
 
 								<button
@@ -450,9 +439,9 @@ const Header: React.FC = () => {
 					HELP
 				</Link>
 
-				<Link to="/cart" className={`shopping-bag ${isDarkText ? "dark" : ""}`}>
-					SHOPPING BAG [{cartCount}]
-				</Link>
+				<Link to="/wishlist" className={`shopping-bag ${isDarkText ? "dark" : ""}`}>
+                    SAVED PATTERNS ♡
+                </Link>
 			</div>
 
 			{isMenuOpen ? (
@@ -501,7 +490,7 @@ const Header: React.FC = () => {
 
 								<li>
 									<Link to="/catalog?category=home" onClick={closeMenu}>
-										HOME DECOR
+										HOME
 									</Link>
 								</li>
 
@@ -513,11 +502,6 @@ const Header: React.FC = () => {
 									<li>
 										<Link to="/about" onClick={closeMenu}>
 											ABOUT US
-										</Link>
-									</li>
-									<li>
-										<Link to="/size-guide" onClick={closeMenu}>
-											SIZE GUIDE
 										</Link>
 									</li>
 									<li>
@@ -535,23 +519,8 @@ const Header: React.FC = () => {
 								<div className="sidebar-menu__section-label">POLICIES</div>
 								<ul className="sidebar-menu__secondary-list">
 									<li>
-										<Link to="/policies/terms-of-service" onClick={closeMenu}>
-											TERMS OF SERVICE
-										</Link>
-									</li>
-									<li>
 										<Link to="/policies/privacy-policy" onClick={closeMenu}>
 											PRIVACY POLICY
-										</Link>
-									</li>
-									<li>
-										<Link to="/policies/return-policy" onClick={closeMenu}>
-											RETURN POLICY
-										</Link>
-									</li>
-									<li>
-										<Link to="/policies/shipping-policy" onClick={closeMenu}>
-											SHIPPING POLICY
 										</Link>
 									</li>
 									<li>
@@ -586,7 +555,7 @@ const Header: React.FC = () => {
 							</div>
 
 							<div className="sidebar-menu__locale">
-								ENGLISH <span /> USD ($)
+								ENGLISH <span /> FREE PATTERNS
 							</div>
 						</div>
 					</aside>

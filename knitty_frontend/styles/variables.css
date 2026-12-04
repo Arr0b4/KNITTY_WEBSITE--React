@@ -202,7 +202,7 @@
 
 @media (width <= 767px) {
 	:root {
-		--header-height: 78px;
+		--header-height: 86px;
 		--container-pad: 20px;
 		--kicker-size: 11px;
 		--kicker-spacing: 0.12em;

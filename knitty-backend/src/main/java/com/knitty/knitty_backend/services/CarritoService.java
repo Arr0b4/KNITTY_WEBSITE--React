@@ -15,5 +15,5 @@ public class CarritoService {
     public List<Carrito> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Carrito> buscarInternamente(Integer id) { return repository.findById(id); }
-    
+    // Altas, cambios y bajas se agregarán con validación y autorización.
 }

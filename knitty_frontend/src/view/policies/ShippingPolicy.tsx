@@ -19,7 +19,7 @@ export default function ShippingPolicy() {
 					</h2>
 
 					<p className="policy__text">
-						KNITTY currently ships within the United States only. Standard
+						TRESSE currently ships within the United States only. Standard
 						shipping is free on all United States orders — no minimum.
 					</p>
 
@@ -39,7 +39,7 @@ export default function ShippingPolicy() {
 					</h2>
 
 					<p className="policy__text">
-						Many KNITTY items are handmade and made to order. Unless otherwise
+						Many TRESSE items are handmade and made to order. Unless otherwise
 						stated on the product page, estimated production time is generally
 						1–2 weeks before dispatch.
 					</p>
@@ -107,7 +107,7 @@ export default function ShippingPolicy() {
 						Additional shipping, return, or carrier charges resulting from a
 						refused or unclaimed delivery may be deducted from any refund where
 						permitted by applicable law, unless the refusal resulted from an
-						error by KNITTY.
+						error by TRESSE.
 					</p>
 				</section>
 

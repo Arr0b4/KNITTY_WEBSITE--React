@@ -15,5 +15,5 @@ public class UsuarioService {
     public List<Usuario> listarInternamente() { return repository.findAll(); }
     @Transactional(readOnly = true)
     public Optional<Usuario> buscarInternamente(Integer id) { return repository.findById(id); }
-    
+    // Altas, cambios y bajas se agregarán con validación y autorización.
 }

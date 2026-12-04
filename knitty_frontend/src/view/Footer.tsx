@@ -5,7 +5,6 @@ import "../../styles/Footer.css";
 import customerSupportIcon from "../assets/icons/footer/customer_support.png";
 import fastDeliveryIcon from "../assets/icons/footer/fast_delivery.png";
 import securePaymentIcon from "../assets/icons/footer/secure_payment.png";
-import instagramIcon from "../assets/icons/footer/social_media/instagram_icon.png";
 import pinterestIcon from "../assets/icons/footer/social_media/pinterest_icon.png";
 import tiktokIcon from "../assets/icons/footer/social_media/tiktok_icon.png";
 import youtubeIcon from "../assets/icons/footer/social_media/youtube_icon.png";
@@ -72,9 +71,9 @@ export default function Footer() {
 						alt=""
 						aria-hidden="true"
 					/>
-					<div className="footer__top-title"> GLOBAL CLIENTS </div>
+					<div className="footer__top-title"> MADE FOR MAKERS </div>
 					<div className="footer__top-text">
-						All the countries of the world have placed their trust in Knitty.
+						Free crochet designs shared with the community.
 					</div>
 				</div>
 
@@ -85,9 +84,9 @@ export default function Footer() {
 						alt=""
 						aria-hidden="true"
 					/>
-					<div className="footer__top-title">LOYALTY REWARDS</div>
+					<div className="footer__top-title">FREE CROCHET PATTERNS</div>
 					<div className="footer__top-text">
-						GET A 15% DISCOUNT ON THE PURCHASE OF YOUR FIRST PATTERN.
+						EXPLORE AND SAVE YOUR FAVORITE FREE CROCHET PATTERNS.
 					</div>
 				</div>
 
@@ -111,9 +110,9 @@ export default function Footer() {
 						alt=""
 						aria-hidden="true"
 					/>
-					<div className="footer__top-title">SECURE PAYMENT</div>
+					<div className="footer__top-title">CREATIVE COMMUNITY</div>
 					<div className="footer__top-text">
-						Your payment information is processed securely.
+						Share your patterns and discover other makers.
 					</div>
 				</div>
 			</section>
@@ -140,11 +139,6 @@ export default function Footer() {
 								</Link>
 							</li>
 							<li className="footer__list-item">
-								<Link to="/size-guide" className="footer__link">
-									SIZE GUIDE
-								</Link>
-							</li>
-							<li className="footer__list-item">
 								<Link to="/faq" className="footer__link">
 									FAQ
 								</Link>
@@ -160,35 +154,23 @@ export default function Footer() {
 					<div className="footer__col">
 						<ul className="footer__list">
 							<li className="footer__list-item">
-								<Link to="/catalog?category=woman" className="footer__link">
+								<Link to="/catalog?category=home" className="footer__link">
+									HOME
+								</Link>
+							</li>
+							<li className="footer__list-item">
+								<Link to="/catalog?category=plushies" className="footer__link">
 									PLUSHIES
 								</Link>
 							</li>
 							<li className="footer__list-item">
-								<Link to="/catalog?category=man" className="footer__link">
-									CLOTHING
+								<Link to="/catalog?category=clothes" className="footer__link">
+									CLOTHES
 								</Link>
 							</li>
 							<li className="footer__list-item">
-								<Link to="/catalog?collection=kids" className="footer__link">
+								<Link to="/catalog?category=complements" className="footer__link">
 									COMPLEMENTS
-								</Link>
-							</li>
-							
-							<li className="footer__list-item">
-								<Link
-									to="/catalog?collection=exclusives"
-									className="footer__link"
-								>
-									HOME DECOR
-								</Link>
-							</li>
-							<li className="footer__list-item">
-								<Link
-									to="/catalog?collection=bestsellers"
-									className="footer__link"
-								>
-									BESTSELLERS
 								</Link>
 							</li>
 						</ul>
@@ -207,23 +189,8 @@ export default function Footer() {
 								</Link>
 							</li>
 							<li className="footer__list-item">
-								<Link to="/policies/terms-of-service" className="footer__link">
-									TERMS OF SERVICE
-								</Link>
-							</li>
-							<li className="footer__list-item">
 								<Link to="/policies/privacy-policy" className="footer__link">
 									PRIVACY POLICY
-								</Link>
-							</li>
-							<li className="footer__list-item">
-								<Link to="/policies/return-policy" className="footer__link">
-									RETURN POLICY
-								</Link>
-							</li>
-							<li className="footer__list-item">
-								<Link to="/policies/shipping-policy" className="footer__link">
-									SHIPPING POLICY
 								</Link>
 							</li>
 							<li className="footer__list-item">
@@ -237,7 +204,7 @@ export default function Footer() {
 
 				<section className="footer__newsletter" aria-label="Newsletter signup">
 					<div className="footer__newsletter-title">
-						SIGN UP TO OUR NEWSLETTER TO RECEIVE EXCLUSIVE OFFERS.
+						SIGN UP FOR NEW PATTERNS AND COMMUNITY UPDATES.
 					</div>
 
 					<form
@@ -290,14 +257,7 @@ export default function Footer() {
 					) : null}
 
 					<p className="footer__legal">
-						BY SIGNING UP TO OUR NEWSLETTER, YOU AGREE WITH OUR{" "}
-						<Link
-							className="footer__link-inline"
-							to="/policies/terms-of-service"
-						>
-							TERMS OF SERVICE
-						</Link>{" "}
-						&amp;{" "}
+						BY SIGNING UP TO OUR NEWSLETTER, YOU AGREE WITH OUR {" "}
 						<Link className="footer__link-inline" to="/policies/privacy-policy">
 							PRIVACY POLICY
 						</Link>
@@ -315,20 +275,6 @@ export default function Footer() {
 				</div>
 
 				<nav className="footer__social" aria-label="Social links">
-					<a
-						className="footer__social-link"
-						href="https://www.instagram.com/tressehandmade/"
-						target="_blank"
-						rel="noreferrer"
-					>
-						<span className="srOnly">Instagram (opens in a new tab)</span>
-						<img
-							className="footer__social-icon"
-							src={instagramIcon}
-							alt=""
-							aria-hidden="true"
-						/>
-					</a>
 
 					<a
 						className="footer__social-link"

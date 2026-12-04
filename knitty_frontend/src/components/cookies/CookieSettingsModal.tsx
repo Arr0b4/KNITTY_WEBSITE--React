@@ -63,7 +63,7 @@ export default function CookieSettingsModal({
 					<div>
 						<h3>Necessary Cookies</h3>
 						<p>
-							Required for security, checkout, authentication, and core store
+							Required for security, authentication, and core website
 							functionality.
 						</p>
 					</div>
@@ -74,7 +74,7 @@ export default function CookieSettingsModal({
 					<div>
 						<h3>Analytics Cookies</h3>
 						<p>
-							Help us understand store performance and improve the shopping
+							Help us understand site performance and improve the browsing
 							experience.
 						</p>
 					</div>
