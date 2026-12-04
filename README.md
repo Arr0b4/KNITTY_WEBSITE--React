@@ -1,62 +1,91 @@
-# KNITTY
+<p align="center">
+  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.herokuapp.com?font=Mea+Culpa&amp;size=27&amp;pause=1000&amp;color=B38B0A&amp;width=435&amp;center=true&amp;lines=Knitty" alt="Typing SVG" /></a>
+</p>
 
-KNITTY is my interdisciplinary project. It's an e-commerce website focused on crochet patterns, where users can find, buy and sell their own designs.
+<p align="center">
+  <img src="ASSETS_README/LandingPage.png" alt="Knitty landing page" width="100%" />
+</p>
 
-The idea is to create a platform for people who enjoy crochet, where they can discover new patterns and share their creations.
+## About Knitty
 
-## Technologies used
+Knitty is a free digital archive for sewing and crochet enthusiasts. It allows visitors to explore patterns, search by keywords and filter by category. Registered users can also access their personal area and view their wishlist. The project focuses on sharing creative resources rather than selling them.
 
-**Frontend**
-- React
-- TypeScript
-- HTML and CSS
+<details>
+<summary>Use case diagram</summary>
 
-**Backend**
-- Java
-- Spring Boot
-- Hibernate / JPA
+![Use case diagram](ASSETS_README/UseCasesDiagram.png)
 
-**Database**
-- MariaDB
-- XAMPP
+</details>
 
-## What I've done so far
+## Tech Stack
 
-- Designed the website and its main pages.
-- Created the database and its relationships.
-- Connected the backend to MariaDB.
-- Implemented user registration and login.
-- Added form validation and session management.
-- Created a user profile.
-- Connected the crochet pattern catalog to the database.
-- Added the main categories: Home, Plushies, Complements and Clothes.
-- Started working on the wishlist, purchases and sales information.
+| Frontend | Backend |
+| --- | --- |
+| React, TypeScript, Vite | Java 21, Spring Boot, Maven |
+| CSS, React Router | Spring Data JPA, Hibernate |
+| Axios | MariaDB, XAMPP, phpMyAdmin |
 
-## Running the project
+## Local Installation
 
-First, start MySQL/MariaDB from XAMPP and make sure the `db_knitty` database exists.
+**Requirements:** JDK 21, Node.js 22.12+ (compatible with Vite 7), npm, Git and XAMPP.
 
-**Backend**
+### 1. Set up the database
 
-Open a terminal in the `knitty-backend` folder:
+Clone or download this repository. Start MySQL and Apache in XAMPP, open [phpMyAdmin](http://localhost/phpmyadmin/) and create a database named `db_knitty`. Import a compatible SQL export containing the schema and sample data.
 
-    bash mvnw spring-boot:run
+<details>
+<summary>Database diagrams</summary>
 
-**Frontend**
+**Conceptual model**
 
-Open another terminal in the `knitty_frontend` folder:
+![Conceptual diagram](ASSETS_README/ConceptualDiagram.png)
 
-    npm install
-    npm run dev
+**UML model**
 
-Then open http://localhost:5173 in your browser.
+![UML diagram](ASSETS_README/UMLDiagram.png)
 
-## What's next?
+**Relational model**
 
-The project is still a work in progress. I still need to finish the shopping system, payments, pattern downloads and some user features.
+![Relational diagram](ASSETS_README/RelacionalDiagram.png)
 
-I also want to develop an Android version of KNITTY that uses the same backend and database as the website.
+</details>
 
-## About
+### 2. Run the backend
 
-This project is being developed for my studies, and I'll keep updating it as I complete the different parts.
+Check `knitty-backend/src/main/resources/application.properties` and adjust the database credentials to match your local setup. The configured database port is `3306` and the backend port is `8080`.
+
+From the repository root, run the following in PowerShell:
+
+```powershell
+cd knitty-backend
+.\mvnw.cmd spring-boot:run
+```
+
+On macOS or Linux, use `bash mvnw spring-boot:run` instead. Keep the backend running.
+
+### 3. Run the frontend
+
+In `knitty_frontend/vite.config.ts`, make sure the `/api` and `/media` proxy targets point to `http://127.0.0.1:8080` to match the backend.
+
+Open a second terminal at the repository root:
+
+```bash
+cd knitty_frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) (or the address printed by Vite).
+
+### 4. Verify the API
+
+In Postman, send a `GET` request to `http://localhost:8080/api/patrones`. A successful request should return `200 OK` and a JSON array of patterns.
+
+![Postman API test](ASSETS_README/PostMan.png)
+
+## Directory Structure
+
+
+## Project Documentation
+
+For a more in-depth overview of the project, including its data models, ORM implementation, use cases and technical documentation, visit the [Knitty documentation folder on Google Drive](https://drive.google.com/drive/folders/1u3NhfRUUvn--q-BL0ryp6navsVvRezXX?usp=sharing).
