@@ -84,7 +84,53 @@ In Postman, send a `GET` request to `http://localhost:8080/api/patrones`. A succ
 ![Postman API test](ASSETS_README/PostMan.png)
 
 ## Directory Structure
-
+```text
+KNITTY_WEBSITE--React/
+├── ASSETS_README/                       
+├── database/
+│   └── schema.sql                      
+├── knitty-backend/                    
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/knitty/knitty_backend/
+│       │   │   ├── config/             
+│       │   │   ├── controllers/         
+│       │   │   ├── models/             
+│       │   │   ├── repositories/        
+│       │   │   └── services/           
+│       │   └── resources/
+│       │       ├── application.properties
+│       │       └── static/
+│       │           ├── gallery/        
+│       │           └── patterns/        
+│       └── test/java/                 
+├── knitty_frontend/                   
+│   ├── deploy/                         
+│   ├── docs/screenshots/              
+│   ├── e2e/                          
+│   ├── public/                      
+│   ├── scripts/
+│   ├── src/
+│   │   ├── api/                       
+│   │   ├── assets/                     
+│   │   ├── components/                  
+│   │   ├── features/payments/           
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── store/                      
+│   │   ├── test/
+│   │   ├── types/                     
+│   │   ├── utils/
+│   │   └── view/policies/              
+│   ├── styles/
+│   ├── package.json
+│   └── vite.config.ts
+├── .gitignore
+├── README.md
+├── pom.xml                             
+└── pruebas_login_knitty.mjs            
+```
 
 ## Project Documentation
 
